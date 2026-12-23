@@ -211,7 +211,6 @@ body{font-family:var(--serif);background:
  radial-gradient(ellipse 60% 42% at 10% 6%,#5e1b3770,transparent 72%),
  radial-gradient(ellipse 55% 46% at 94% 98%,#4e183370,transparent 72%),
  radial-gradient(ellipse at 50% 0%,#451729 0%,#1b0d15 44%,var(--bg) 80%)}
-body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 .86  0 0 0 0 .8  0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 52%,#05020499 100%)}
 .hearts{opacity:.5}
 
@@ -221,21 +220,19 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;back
 @keyframes petalFall{
  0%{transform:translate3d(0,-6vh,0) rotate(0) rotateY(0);opacity:0}
  8%{opacity:.85}
- 25%{transform:translate3d(var(--sw),28vh,0) rotate(110deg) rotateY(70deg)}
- 50%{transform:translate3d(calc(var(--sw)*-.7),56vh,0) rotate(240deg) rotateY(160deg)}
- 75%{transform:translate3d(calc(var(--sw)*.9),84vh,0) rotate(370deg) rotateY(250deg)}
+ 25%{transform:translate3d(var(--sw),28vh,0) rotate(110deg)}
+ 50%{transform:translate3d(calc(var(--sw)*-.7),56vh,0) rotate(240deg)}
+ 75%{transform:translate3d(calc(var(--sw)*.9),84vh,0) rotate(370deg)}
  92%{opacity:.6}
- 100%{transform:translate3d(calc(var(--sw)*-.3),112vh,0) rotate(500deg) rotateY(340deg);opacity:0}}
+ 100%{transform:translate3d(calc(var(--sw)*-.3),112vh,0) rotate(500deg);opacity:0}}
 #bokeh{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
-#bokeh i{position:absolute;left:var(--x);top:var(--y);width:var(--z);height:var(--z);margin:calc(var(--z)/-2) 0 0 calc(var(--z)/-2);border-radius:50%;background:radial-gradient(circle,#ffb4c840 0,#ff8fb21c 45%,transparent 70%);animation:bokeh var(--t) ease-in-out var(--d) infinite alternate;will-change:transform}
+#bokeh i{position:absolute;left:var(--x);top:var(--y);width:var(--z);height:var(--z);margin:calc(var(--z)/-2) 0 0 calc(var(--z)/-2);border-radius:50%;background:radial-gradient(circle,#ffb4c840 0,#ff8fb21c 45%,transparent 70%);}
 @keyframes bokeh{from{transform:translate3d(0,0,0) scale(.9)}to{transform:translate3d(var(--dx),var(--dy),0) scale(1.12)}}
-body.on-flower #bokeh i{animation-play-state:paused}
 @media (pointer:coarse){body.on-flower #petals{display:none}}
 
 /* typography */
 h1{font-family:var(--serif);font-weight:300;line-height:1.06;letter-spacing:.005em}
 h1 em,h2,.wish b,.sign{background:var(--foil);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--champ)}
-.page.active h1 em,.page.active h2,.page.active .wish b,.page.active .sign{animation:foil 11s linear infinite}
 @keyframes foil{to{background-position:200% 0}}
 h1 em{font-family:var(--script);font-weight:400;font-size:1.18em;line-height:1.15;display:inline-block;padding:0 .14em .08em 0}
 h2{font-family:var(--serif);font-weight:500;font-style:italic;font-size:clamp(34px,5.4vw,58px);line-height:1.15;margin:14px 0 10px;letter-spacing:.005em}
@@ -261,7 +258,7 @@ h2{font-family:var(--serif);font-weight:500;font-style:italic;font-size:clamp(34
 @media(max-width:899px) and (orientation:portrait),(max-width:599px){.hero-text .divider{margin:2px auto 16px}}
 
 /* topbar + nav */
-.topbar{background:linear-gradient(#150a10ee,#10090dcc);border-bottom:1px solid transparent;border-image:linear-gradient(90deg,transparent,#e6b8a2aa 30%,#f6d9b4 50%,#e6b8a2aa 70%,transparent) 1}
+.topbar{-webkit-backdrop-filter:none;backdrop-filter:none;background:#120a0ff2;border-bottom:1px solid transparent;border-image:linear-gradient(90deg,transparent,#e6b8a2aa 30%,#f6d9b4 50%,#e6b8a2aa 70%,transparent) 1}
 .nav{font-family:var(--sans);letter-spacing:.12em;color:#cfb6b3;position:relative}
 .nav:hover{color:#fff;background:transparent;border-color:transparent}
 .nav.active{color:var(--gold);background:transparent;border-color:transparent}
@@ -272,8 +269,6 @@ h2{font-family:var(--serif);font-weight:500;font-style:italic;font-size:clamp(34
 .btn:hover{background:#7a2a4488;color:#fff;box-shadow:0 0 22px #e0577a44;transform:translateY(-1px)}
 .btn.primary{color:#2a0c18;border-color:transparent;background:linear-gradient(135deg,#f6b4c4,#e0698a 55%,#c0436a);box-shadow:0 6px 26px #d34b6855,inset 0 1px 0 #ffffff55}
 .btn.primary:hover{color:#1d0711;background:linear-gradient(135deg,#ffc6d3,#ee7b9a 55%,#cf5077);box-shadow:0 8px 34px #e0577a99,inset 0 1px 0 #ffffff66;transform:translateY(-2px)}
-.hero-text .btn.primary{animation:btnGlow 3.4s ease-in-out infinite}
-@keyframes btnGlow{50%{box-shadow:0 6px 36px #ff8fb288,inset 0 1px 0 #ffffff55}}
 :focus-visible{outline:2px solid var(--rg);outline-offset:3px}
 
 /* gilded corners */
@@ -306,7 +301,7 @@ h2{font-family:var(--serif);font-weight:500;font-style:italic;font-size:clamp(34
 #letter.active .letter p:nth-child(2){animation-delay:.9s}
 #letter.active .letter p:nth-child(3){animation-delay:1.9s}
 #letter.active .letter p:nth-child(4){animation-delay:2.8s}
-#letter.active .letter .sign{animation:lineIn 1.2s ease 3.6s both,foil 11s linear 3.6s infinite}
+#letter.active .letter .sign{animation:lineIn 1.2s ease 3.6s both}
 #letter.active .letter .seal{animation:sealIn .9s cubic-bezier(.2,.9,.3,1.3) 4.1s both}
 @keyframes lineIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes sealIn{from{opacity:0;transform:rotate(-9deg) scale(1.7)}to{opacity:1;transform:rotate(-9deg) scale(1)}}
@@ -331,8 +326,16 @@ h2{font-family:var(--serif);font-weight:500;font-style:italic;font-size:clamp(34
 
 /* sparkles */
 #fxLayer{position:fixed;inset:0;pointer-events:none;z-index:80;overflow:hidden}
-#fxLayer i{position:absolute;font-style:normal;line-height:1;will-change:transform,opacity;text-shadow:0 0 8px currentColor}
+#fxLayer i{position:absolute;font-style:normal;line-height:1}
 @media (max-width:700px){.divider{width:180px}.wish::before{inset:6px}.letter::before{inset:9px}.letter::after{inset:5px}}
+
+/* performance: keep the heavy pages free of extra layers */
+#sfxBtn{-webkit-backdrop-filter:none;backdrop-filter:none}
+body[data-pg=welcome] #petals,body[data-pg=bloom] #petals,body[data-pg=heart] #petals,body[data-pg=game] #petals,body[data-pg=wishes] #petals,
+body[data-pg=welcome] #bokeh,body[data-pg=bloom] #bokeh,body[data-pg=heart] #bokeh,body[data-pg=game] #bokeh,body[data-pg=wishes] #bokeh{display:none}
+body[data-pg=welcome] .star,body[data-pg=bloom] .star,body[data-pg=heart] .star,body[data-pg=game] .star,body[data-pg=wishes] .star,
+body[data-pg=welcome] .heart,body[data-pg=bloom] .heart,body[data-pg=heart] .heart,body[data-pg=game] .heart{animation-play-state:paused}
+@media (pointer:coarse){.star{animation:none}.hearts{display:none}.wish:hover{transform:none}.btn:hover,.btn.primary:hover{transform:none}}
 
 /* ---- arrow game ---- */
 .game-hint{margin:0 auto 14px;max-width:520px;font:italic 500 clamp(17px,2.4vw,20px)/1.5 var(--serif);color:#f2e0da}
@@ -368,10 +371,23 @@ h2{font-family:var(--serif);font-weight:500;font-style:italic;font-size:clamp(34
 .fun-block .btn{margin-top:4px}
 
 .pick-note.bn{font-family:Galada,'Tiro Bangla','Noto Serif Bengali',serif;font-style:normal;font-weight:400;font-size:clamp(23px,3.4vw,28px);line-height:1.5}
+
+/* ---- poem page ---- */
+.moon{width:84px;height:84px;margin:6px auto 4px;border-radius:50%;background:radial-gradient(circle at 36% 34%,#fffaf0 0,#f7e6cc 45%,#dcb98f 100%);box-shadow:0 0 28px #f6d9b4aa,0 0 80px #f6d9b455}
+.poem{width:min(100%,560px);margin:0 auto 26px}
+.stanza{margin:0 0 26px;font:italic 500 clamp(20px,2.6vw,24px)/1.85 var(--serif);color:#f5e4de}
+.stanza.last{font-size:clamp(22px,3vw,27px)}
+.stanza .big{display:block;margin:2px 0;font:400 clamp(40px,8vw,60px)/1.25 var(--script);color:var(--gold)}
+#poem.active .stanza{animation:lineIn 1.4s ease both}
+#poem.active .stanza:nth-child(1){animation-delay:.3s}
+#poem.active .stanza:nth-child(2){animation-delay:1.3s}
+#poem.active .stanza:nth-child(3){animation-delay:2.3s}
+#poem.active .stanza:nth-child(4){animation-delay:3.3s}
+#poem.active .stanza:nth-child(5){animation-delay:4.3s}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&amp;family=Jost:wght@400;500&amp;family=Pinyon+Script&amp;family=Noto+Serif+Bengali:wght@500&amp;family=Galada&amp;family=Tiro+Bangla&amp;display=swap" rel="stylesheet">
 </head>
-<body>
+<body data-pg="welcome">
 <div class="stars" id="stars"></div><div class="hearts" id="hearts"></div><div id="bokeh" aria-hidden="true"></div><div id="petals" aria-hidden="true"></div>
 <main>
 <nav class="topbar" aria-label="Website pages">
@@ -382,7 +398,8 @@ h2{font-family:var(--serif);font-weight:500;font-style:italic;font-size:clamp(34
   <button class="nav" data-page="heart"><span class="n">05</span><span class="t"> · I love you</span></button>
   <button class="nav" data-page="game"><span class="n">06</span><span class="t"> · Arrow game</span></button>
   <button class="nav" data-page="fun"><span class="n">07</span><span class="t"> · Surprises</span></button>
-  <button class="nav" data-page="wishes"><span class="n">08</span><span class="t"> · New beginnings</span></button>
+  <button class="nav" data-page="poem"><span class="n">08</span><span class="t"> · My sweet moon</span></button>
+  <button class="nav" data-page="wishes"><span class="n">09</span><span class="t"> · New beginnings</span></button>
 </nav>
 
 <section class="page active" id="welcome">
@@ -393,7 +410,7 @@ h2{font-family:var(--serif);font-weight:500;font-style:italic;font-size:clamp(34
    <p class="intro">As one year turns into another, there is something I want you to know: you matter to me, and I hope the days ahead bring us more kindness, understanding, and beautiful memories.</p>
    <div class="actions"><button class="btn primary" data-next="bloom">Begin our little story →</button></div>
    <p class="flower-note">Every word in this flower says “I love you”, in 117 languages.</p>
-   <div class="page-count">PAGE 01 / 08</div>
+   <div class="page-count">PAGE 01 / 09</div>
   </div>
   <div class="flower-stage" id="flowerStage" role="img" aria-label="A flower slowly blooming, made of the words I love you in many languages"><svg class="flower-fb" viewBox="0 0 200 300" aria-hidden="true"><defs><linearGradient id="fbp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9ebd"/><stop offset="1" stop-color="#c63d63"/></linearGradient></defs><g class="sway"><path d="M100 118 C96 180 108 230 100 290" stroke="#3f9a6c" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M101 215 C70 205 52 180 48 160 C78 164 98 185 101 215Z" fill="#3f9a6c" opacity=".9"/><path d="M99 240 C130 232 150 210 156 190 C124 192 102 212 99 240Z" fill="#2f7d55" opacity=".9"/><g><ellipse class="pt" style="--r:0deg;animation-delay:0.00s" cx="100" cy="62" rx="21" ry="42" fill="url(#fbp)" opacity=".92"/><ellipse class="pt" style="--r:45deg;animation-delay:0.12s" cx="100" cy="62" rx="21" ry="42" fill="url(#fbp)" opacity=".92"/><ellipse class="pt" style="--r:90deg;animation-delay:0.24s" cx="100" cy="62" rx="21" ry="42" fill="url(#fbp)" opacity=".92"/><ellipse class="pt" style="--r:135deg;animation-delay:0.36s" cx="100" cy="62" rx="21" ry="42" fill="url(#fbp)" opacity=".92"/><ellipse class="pt" style="--r:180deg;animation-delay:0.48s" cx="100" cy="62" rx="21" ry="42" fill="url(#fbp)" opacity=".92"/><ellipse class="pt" style="--r:225deg;animation-delay:0.60s" cx="100" cy="62" rx="21" ry="42" fill="url(#fbp)" opacity=".92"/><ellipse class="pt" style="--r:270deg;animation-delay:0.72s" cx="100" cy="62" rx="21" ry="42" fill="url(#fbp)" opacity=".92"/><ellipse class="pt" style="--r:315deg;animation-delay:0.84s" cx="100" cy="62" rx="21" ry="42" fill="url(#fbp)" opacity=".92"/><ellipse class="pt" style="--r:22deg;animation-delay:0.90s" cx="100" cy="76" rx="15" ry="28" fill="#ffc2d4" opacity=".85"/><ellipse class="pt" style="--r:67deg;animation-delay:1.00s" cx="100" cy="76" rx="15" ry="28" fill="#ffc2d4" opacity=".85"/><ellipse class="pt" style="--r:112deg;animation-delay:1.10s" cx="100" cy="76" rx="15" ry="28" fill="#ffc2d4" opacity=".85"/><ellipse class="pt" style="--r:157deg;animation-delay:1.20s" cx="100" cy="76" rx="15" ry="28" fill="#ffc2d4" opacity=".85"/><ellipse class="pt" style="--r:202deg;animation-delay:1.30s" cx="100" cy="76" rx="15" ry="28" fill="#ffc2d4" opacity=".85"/><ellipse class="pt" style="--r:247deg;animation-delay:1.40s" cx="100" cy="76" rx="15" ry="28" fill="#ffc2d4" opacity=".85"/><ellipse class="pt" style="--r:292deg;animation-delay:1.50s" cx="100" cy="76" rx="15" ry="28" fill="#ffc2d4" opacity=".85"/><ellipse class="pt" style="--r:337deg;animation-delay:1.60s" cx="100" cy="76" rx="15" ry="28" fill="#ffc2d4" opacity=".85"/></g><circle cx="100" cy="100" r="9" fill="#ffe2b8"/></g></svg></div>
  </div>
@@ -408,7 +425,7 @@ h2{font-family:var(--serif);font-weight:500;font-style:italic;font-size:clamp(34
   </div>
   <div class="bloom-caption" id="bloomCaption">&nbsp;</div>
   <div class="actions"><button class="btn" data-next="welcome">← Previous</button><button class="btn" id="bloomReplay">Skip ⏭</button><button class="btn primary" data-next="memory">Next →</button></div>
-  <div class="page-count">PAGE 02 / 08</div>
+  <div class="page-count">PAGE 02 / 09</div>
  </div>
 </section>
 
@@ -429,7 +446,7 @@ h2{font-family:var(--serif);font-weight:500;font-style:italic;font-size:clamp(34
    </div>
   </div>
   <div class="actions"><button class="btn" data-next="bloom">← Previous</button><button class="btn primary" data-next="letter">Read my letter →</button></div>
-  <div class="page-count center">PAGE 03 / 08</div>
+  <div class="page-count center">PAGE 03 / 09</div>
  </div>
 </section>
 
@@ -444,7 +461,7 @@ h2{font-family:var(--serif);font-weight:500;font-style:italic;font-size:clamp(34
    <div class="sign">With love, always ✨</div><div class="seal" aria-hidden="true"><svg viewBox="0 0 80 80"><defs><radialGradient id="sg" cx="36%" cy="30%" r="78%"><stop offset="0" stop-color="#f2687f"/><stop offset=".55" stop-color="#c2314f"/><stop offset="1" stop-color="#7a1430"/></radialGradient></defs><path d="M75.0 40.0 L75.2 43.1 L74.4 46.1 L72.8 48.8 L71.1 51.3 L69.6 53.8 L68.2 56.3 L66.8 58.8 L65.1 61.1 L62.9 62.9 L60.4 64.3 L57.9 65.6 L55.6 67.1 L53.5 69.0 L51.4 71.4 L49.0 73.6 L46.2 75.1 L43.1 75.4 L40.0 74.6 L37.1 73.1 L34.4 71.6 L31.8 70.4 L29.2 69.7 L26.5 69.0 L23.8 68.1 L21.3 66.7 L19.2 64.8 L17.3 62.7 L15.2 60.8 L12.9 59.0 L10.4 57.1 L8.2 54.9 L6.6 52.1 L6.2 49.1 L6.8 45.9 L7.9 42.8 L9.0 40.0 L9.5 37.3 L9.4 34.6 L9.1 31.7 L9.1 28.7 L9.7 25.9 L11.1 23.3 L12.8 20.9 L14.5 18.6 L16.2 16.2 L18.0 13.8 L20.1 11.5 L22.6 9.9 L25.6 9.2 L28.8 9.3 L31.9 9.8 L34.7 10.1 L37.3 9.7 L40.0 8.6 L42.9 7.4 L45.9 6.6 L48.9 6.7 L51.8 7.7 L54.4 9.2 L56.8 11.0 L59.2 12.6 L61.6 14.2 L63.9 16.1 L65.8 18.4 L67.0 21.1 L67.6 24.1 L68.0 27.0 L68.6 29.6 L69.9 32.0 L71.8 34.4 L73.7 37.1Z" fill="url(#sg)"/><circle cx="40" cy="40" r="25" fill="none" stroke="#ffb3c4" stroke-opacity=".4" stroke-width="1.2"/><path d="M40 56 C25 46 25 31 33.5 31 C36.7 31 38.9 32.8 40 35.2 C41.1 32.8 43.3 31 46.5 31 C55 31 55 46 40 56Z" fill="#8c1a37" stroke="#ff9db4" stroke-opacity=".55" stroke-width=".9"/></svg></div>
   </div>
   <div class="actions"><button class="btn" data-next="memory">← Previous</button><button class="btn primary" data-next="heart">A little something →</button></div>
-  <div class="page-count center">PAGE 04 / 08</div>
+  <div class="page-count center">PAGE 04 / 09</div>
  </div>
 </section>
 
@@ -453,7 +470,7 @@ h2{font-family:var(--serif);font-weight:500;font-style:italic;font-size:clamp(34
   <div class="kicker">For you</div><h2>A heart made of words</h2><div class="divider" aria-hidden="true"></div>
   <div class="heart-stage" id="heartStage"><canvas id="heartCanvas" aria-label="An animated heart made of text that says I love you in many languages"></canvas></div>
   <div class="actions"><button class="btn" data-next="letter">← Previous</button><button class="btn" id="heartReplay">↻ Replay</button><button class="btn primary" data-next="game">A little game →</button></div>
-  <div class="page-count">PAGE 05 / 08</div>
+  <div class="page-count">PAGE 05 / 09</div>
  </div>
 </section>
 
@@ -464,7 +481,7 @@ h2{font-family:var(--serif);font-weight:500;font-style:italic;font-size:clamp(34
   <div class="game-stage" id="gameStage"><canvas id="gameCanvas" aria-label="Arrow game: shoot the hearts to make sweet words fall" role="img"></canvas></div>
   <div class="game-score" id="gameScore"></div>
   <div class="actions"><button class="btn" data-next="heart">← Previous</button><button class="btn primary" data-next="fun">More surprises →</button></div>
-  <div class="page-count">PAGE 06 / 08</div>
+  <div class="page-count">PAGE 06 / 09</div>
  </div>
 </section>
 
@@ -478,8 +495,25 @@ h2{font-family:var(--serif);font-weight:500;font-style:italic;font-size:clamp(34
   <div class="fun-block"><h3>Pick a card</h3><p class="sub">Three cards, one little note each</p>
    <div class="picks"><button class="pick" type="button" aria-label="Card 1"><i class="bk">♥</i><i class="fr">♥</i></button><button class="pick" type="button" aria-label="Card 2"><i class="bk">♥</i><i class="fr">✦</i></button><button class="pick" type="button" aria-label="Card 3"><i class="bk">♥</i><i class="fr">∞</i></button></div>
    <p class="pick-note" id="pickNote">Pick a card, any card ♥</p><button class="btn" id="pickReset" type="button">↻ Shuffle</button></div>
-  <div class="actions"><button class="btn" data-next="game">← Previous</button><button class="btn primary" data-next="wishes">One last thing →</button></div>
-  <div class="page-count">PAGE 07 / 08</div>
+  <div class="actions"><button class="btn" data-next="game">← Previous</button><button class="btn primary" data-next="poem">A poem for you →</button></div>
+  <div class="page-count">PAGE 07 / 09</div>
+ </div>
+</section>
+
+<section class="page" id="poem">
+ <div class="inner center">
+  <div class="kicker">A poem for you</div>
+  <div class="moon" aria-hidden="true"></div>
+  <h2>My Sweet Moon</h2><div class="divider" aria-hidden="true"></div>
+  <div class="poem">
+   <p class="stanza">At night,<br>the world around me<br>just felt different.<br>But then I remembered—<br>you were around me.</p>
+   <p class="stanza">The moonlight in your eyes,<br>shining through your glasses<br>like a world unseen,<br>where every little movement<br>felt like a dream.</p>
+   <p class="stanza">The art of your fragrance<br>carries me to another world.<br>And in the darkness of the night,<br>I see only one light—<br>and that light is you.</p>
+   <p class="stanza">Mayabono Biharini Horini...<br>I see countless hearts in the sky,<br>each one shining like a diamond.<br>And one of them fell by my side—<br>which was you...</p>
+   <p class="stanza last"><span class="big">My sweet moon,</span><span class="big">I love you.</span>I love you<br>from the very arteries of my heart.</p>
+  </div>
+  <div class="actions"><button class="btn" data-next="fun">← Previous</button><button class="btn primary" data-next="wishes">One last thing →</button></div>
+  <div class="page-count">PAGE 08 / 09</div>
  </div>
 </section>
 
@@ -503,7 +537,7 @@ h2{font-family:var(--serif);font-weight:500;font-style:italic;font-size:clamp(34
    <p class="cat-cap">Bye for now ♥</p>
   </div>
   <div class="actions"><button class="btn" data-next="welcome">↶ Read it again</button></div>
-  <div class="page-count">PAGE 08 / 08</div>
+  <div class="page-count">PAGE 09 / 09</div>
  </div>
 </section>
 </main>
@@ -513,7 +547,7 @@ h2{font-family:var(--serif);font-weight:500;font-style:italic;font-size:clamp(34
 const pages=[...document.querySelectorAll('.page')], nav=[...document.querySelectorAll('.nav')];
 let curPage='welcome';document.body.classList.add('on-flower');
 function applyPage(id){
- curPage=id;
+ curPage=id;document.body.dataset.pg=id;
  pages.forEach(p=>p.classList.toggle('active',p.id===id));
  nav.forEach(n=>n.classList.toggle('active',n.dataset.page===id));
  window.scrollTo({top:0,behavior:'instant'});
@@ -539,9 +573,9 @@ function showPage(id){
 nav.forEach(n=>n.addEventListener('click',()=>showPage(n.dataset.page)));
 document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.next)));
 const stars=document.getElementById('stars');
-for(let i=0;i<95;i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*4+'s';s.style.opacity=.15+Math.random()*.6;stars.appendChild(s)}
+for(let i=0;i<(matchMedia('(pointer:coarse)').matches?30:55);i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*4+'s';s.style.opacity=.15+Math.random()*.6;stars.appendChild(s)}
 const hearts=document.getElementById('hearts');
-for(let i=0;i<12;i++){const h=document.createElement('span');h.className='heart';h.textContent='♥';h.style.left=Math.random()*100+'%';h.style.fontSize=(12+Math.random()*17)+'px';h.style.animationDelay=Math.random()*12+'s';h.style.animationDuration=(10+Math.random()*9)+'s';hearts.appendChild(h)}
+for(let i=0;i<7;i++){const h=document.createElement('span');h.className='heart';h.textContent='♥';h.style.left=Math.random()*100+'%';h.style.fontSize=(12+Math.random()*17)+'px';h.style.animationDelay=Math.random()*12+'s';h.style.animationDuration=(10+Math.random()*9)+'s';hearts.appendChild(h)}
 </script>
 <script>
 (function(){
@@ -1471,7 +1505,7 @@ window.CatFX={start,stop};
  /* petals */
  var pb=document.getElementById('petals');
  if(pb&&!reduce){
-  var n=fine?11:6;
+  var n=fine?6:3;
   for(var i=0;i<n;i++){
    var p=document.createElement('i');p.className='rp';
    var t=rnd(13,22);
@@ -1482,7 +1516,7 @@ window.CatFX={start,stop};
  /* bokeh */
  var bb=document.getElementById('bokeh');
  if(bb){
-  var m=fine?6:4;
+  var m=fine?4:3;
   for(var j=0;j<m;j++){
    var b=document.createElement('i');
    b.style.cssText='--x:'+rnd(5,95).toFixed(0)+'%;--y:'+rnd(8,92).toFixed(0)+'%;--z:'+rnd(150,330).toFixed(0)+'px;--dx:'+rnd(-70,70).toFixed(0)+'px;--dy:'+rnd(-60,60).toFixed(0)+'px;--t:'+rnd(16,28).toFixed(1)+'s;--d:-'+rnd(0,12).toFixed(1)+'s';
@@ -1524,7 +1558,7 @@ window.CatFX={start,stop};
  var targets=[],arrows=[],parts=[],words=[],queue=[],found={},nFound=0,aim=-Math.PI/2,cool=0,spawnT=0,done=false;
  function rnd(a,b){return a+Math.random()*(b-a)}
  function size(){
-  dpr=Math.min(window.devicePixelRatio||1,2);
+  dpr=Math.min(window.devicePixelRatio||1,matchMedia('(pointer:coarse)').matches?1.5:2);
   W=stage.clientWidth;H=stage.clientHeight;
   cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
   ctx.setTransform(dpr,0,0,dpr,0,0);
@@ -1592,7 +1626,7 @@ window.CatFX={start,stop};
  function draw(){
   ctx.clearRect(0,0,W,H);
   targets.forEach(function(t){
-   var pulse=1+Math.sin(t.s*5)*.05;ctx.save();ctx.shadowColor='#ff6f9a';ctx.shadowBlur=14;
+   var pulse=1+Math.sin(t.s*5)*.05;ctx.save();ctx.globalAlpha=.22;ctx.fillStyle='#ff6f9a';ctx.beginPath();ctx.arc(t.x,t.y,t.r*1.5,0,6.28);ctx.fill();ctx.globalAlpha=1;
    if(t.ring){var cs=['#7a1430','#f6d9b4','#e0577a','#fff1dc','#c2314f'];for(var i=0;i<5;i++){ctx.beginPath();ctx.arc(t.x,t.y,t.r*pulse*(1-i*.2),0,6.28);ctx.fillStyle=cs[i];ctx.fill()}}
    else{heartPath(t.x,t.y,t.r*1.05*pulse);var g=ctx.createRadialGradient(t.x-t.r*.3,t.y-t.r*.4,2,t.x,t.y,t.r*1.3);g.addColorStop(0,'#ffc2d2');g.addColorStop(.6,'#ee6a8c');g.addColorStop(1,'#b8325a');ctx.fillStyle=g;ctx.fill()}
    ctx.restore();});
@@ -1614,8 +1648,8 @@ window.CatFX={start,stop};
   parts.forEach(function(p){ctx.globalAlpha=Math.max(0,p.l);ctx.fillStyle=p.c;ctx.font=p.sz+'px serif';ctx.textAlign='center';ctx.fillText(p.g,p.x,p.y)});
   ctx.globalAlpha=1;
   words.forEach(function(w){var al=Math.min(1,w.age*3)*Math.min(1,(5.5-w.age)/1.2);ctx.save();ctx.globalAlpha=Math.max(0,al);
-   ctx.font=w.bn?'400 '+w.fs+'px Galada,"Tiro Bangla","Noto Serif Bengali",serif':'italic 600 '+w.fs+'px "Cormorant Garamond",Georgia,serif';ctx.textAlign='center';ctx.shadowColor='#ff6f9a';ctx.shadowBlur=12;ctx.fillStyle='#fff1e4';
-   w.lines.forEach(function(l,i){ctx.fillText(l,w.x,w.y+i*w.fs*1.15)});ctx.restore()});
+   ctx.font=w.bn?'400 '+w.fs+'px Galada,"Tiro Bangla","Noto Serif Bengali",serif':'italic 600 '+w.fs+'px "Cormorant Garamond",Georgia,serif';ctx.textAlign='center';ctx.lineJoin='round';ctx.lineWidth=5;ctx.strokeStyle='#d34b6877';ctx.fillStyle='#fff1e4';
+   w.lines.forEach(function(l,i){ctx.strokeText(l,w.x,w.y+i*w.fs*1.15);ctx.fillText(l,w.x,w.y+i*w.fs*1.15)});ctx.restore()});
  }
  function loop(ts){
   if(!running)return;
